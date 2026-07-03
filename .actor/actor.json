@@ -1,13 +1,13 @@
 {
   "actorSpecification": 1,
   "name": "turkey-bulurum-directory-scraper",
-  "title": "Turkey Bulurum Directory Scraper",
-  "description": "Extract verified care homes, nursing homes, and residential care facilities across the UK. High-quality B2B leads for healthcare suppliers.",
+  "title": "Turkey Bulurum Business Scraper",
+  "description": "Extract verified Turkish businesses, local services, and B2B leads from Bulurum.com. Playwright crawler with proxy rotation.",
   "version": "1.0",
   "input": "./input_schema.json",
   "dockerfile": "./Dockerfile",
   "minMemoryMbytes": 1024,
-  "maxMemoryMbytes": 4096,
+  "maxMemoryMbytes": 1024,
   "pricingModel": "PAY_PER_EVENT",
   "pricingEvents": [
     {
@@ -17,22 +17,22 @@
     },
     {
       "eventName": "lead-extracted",
-      "pricePerEvent": 0.004,
-      "description": "Charged per UK care home lead successfully extracted ($4.00 per 1k leads)"
+      "pricePerEvent": 0.005,
+      "description": "Charged per Turkish Business lead successfully extracted ($5.00 per 1k leads)"
     }
   ],
   "isPublic": true,
-  "seoTitle": "UK Care Home Directory Scraper | Carehome.co.uk Extractor",
-  "seoDescription": "Scrape top-rated care homes, residential homes, and nursing homes in the UK. Extract phone numbers, ratings, and websites for healthcare B2B marketing.",
+  "seoTitle": "Bulurum Scraper | Turkey Business Directory Extractor",
+  "seoDescription": "Scrape top-rated Turkish businesses, B2B leads, and professionals from Bulurum.com. Extract phone numbers, addresses, and websites.",
   "categories": [
     "LEAD_GENERATION",
     "BUSINESS",
-    "HEALTH"
+    "PLACES"
   ],
   "defaultRunOptions": {
     "build": "latest",
     "timeoutSecs": 1800,
-    "memoryMbytes": 4096
+    "memoryMbytes": 1024
   },
   "storages": {
     "dataset": "./dataset_schema.json"

@@ -1,33 +1,33 @@
 {
-    "title": "UK Care Home Directory Scraper Input",
+    "title": "Turkey Bulurum Business Scraper Input",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
         "keyword": {
             "title": "Keyword",
             "type": "string",
-            "description": "The specific care niche (e.g., 'care home', 'nursing home').",
+            "description": "The specific business category (e.g., 'plumber', 'tesisatci').",
             "editor": "textfield",
-            "prefill": "care home"
+            "prefill": "plumber"
         },
         "location": {
             "title": "Location (City or County)",
             "type": "string",
-            "description": "The UK location (e.g., 'London', 'Surrey').",
+            "description": "The Turkish city or location (e.g., 'istanbul', 'ankara').",
             "editor": "textfield",
-            "prefill": "London"
+            "prefill": "istanbul"
         },
         "maxLeads": {
             "title": "Maximum Leads",
             "type": "integer",
-            "description": "Maximum number of UK care home leads to extract.",
+            "description": "Maximum number of Turkish business leads to extract.",
             "default": 100,
             "minimum": 1
         },
         "proxyConfiguration": {
             "title": "Proxy Configuration",
             "type": "object",
-            "description": "Proxy settings. Apify Residential Proxy (UK targeted) is highly recommended to bypass Incapsula WAF.",
+            "description": "Proxy settings. Apify proxy is recommended.",
             "prefill": { "useApifyProxy": true },
             "editor": "proxy"
         }
