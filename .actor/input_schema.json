@@ -1,0 +1,36 @@
+{
+    "title": "UK Care Home Directory Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keyword": {
+            "title": "Keyword",
+            "type": "string",
+            "description": "The specific care niche (e.g., 'care home', 'nursing home').",
+            "editor": "textfield",
+            "prefill": "care home"
+        },
+        "location": {
+            "title": "Location (City or County)",
+            "type": "string",
+            "description": "The UK location (e.g., 'London', 'Surrey').",
+            "editor": "textfield",
+            "prefill": "London"
+        },
+        "maxLeads": {
+            "title": "Maximum Leads",
+            "type": "integer",
+            "description": "Maximum number of UK care home leads to extract.",
+            "default": 100,
+            "minimum": 1
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings. Apify Residential Proxy (UK targeted) is highly recommended to bypass Incapsula WAF.",
+            "prefill": { "useApifyProxy": true },
+            "editor": "proxy"
+        }
+    },
+    "required": ["keyword", "location"]
+}
