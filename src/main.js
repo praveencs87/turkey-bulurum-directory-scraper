@@ -7,8 +7,7 @@ await Actor.init();
 try {
     const input = await Actor.getInput();
     const { 
-        keyword = 'plumber', 
-        location = 'istanbul', 
+        startUrls = [],
         maxLeads = 100,
         proxyConfiguration 
     } = input || {};
@@ -17,7 +16,7 @@ try {
         ? await Actor.createProxyConfiguration(proxyConfiguration)
         : await Actor.createProxyConfiguration({ useApifyProxy: true, countryCode: 'TR' });
 
-    log.info(`Searching Bulurum (Turkey) for "${keyword}" in "${location}"`);
+    log.info(`Searching Bulurum (Turkey)...`);
     await Actor.charge({ eventName: 'apify-actor-start', count: 1 });
 
     let extractedCount = 0;
@@ -59,8 +58,8 @@ try {
                 if (businessName && businessName.length > 2) {
                     const record = {
                         businessName,
-                        industry: keyword,
-                        address: address || location,
+                        industry: '',
+                        address: address,
                         phone,
                         website,
                         listingUrl: request.url,
@@ -108,11 +107,14 @@ try {
         }
     });
 
-    const formatLoc = encodeURIComponent(location.toLowerCase());
-    const formatKeyword = encodeURIComponent(keyword.toLowerCase());
-    const startUrl = `https://www.bulurum.com/search/${formatKeyword}/${formatLoc}/`;
-    
-    await crawler.addRequests([{ url: startUrl, label: 'SEARCH' }]);
+    if (startUrls && startUrls.length > 0) {
+        for (const req of startUrls) {
+            await crawler.addRequests([{ url: typeof req === 'string' ? req : req.url, label: 'SEARCH' }]);
+        }
+    } else {
+        log.warning('No startUrls provided. Using default.');
+        await crawler.addRequests([{ url: 'https://www.bulurum.com/search/plumber/istanbul/', label: 'SEARCH' }]);
+    }
 
     armKillSwitch(crawler);
     await crawler.run();
